@@ -48,11 +48,21 @@ $python = ".\.venv\Scripts\python.exe"
 
 运行 `& $python -m aster search --help` 了解后续步骤。`preflight` 可离线检查搜索计划。`screen` 粗筛和 `refine` 精搜需要配置求解器并取得 Builder 审批。
 
+<a id="approver"></a>
+
+## 更新 Windows 审批软件
+
+[下载 AEDT Builder Approver 1.8.4](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.4/AEDT.Builder.Approver.exe) · [SHA-256 校验值](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.4/v1.8.4.SHA256SUMS.txt) · [界面预览](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.4/docs/approver.png)
+
+1. 在下载目录运行 `Get-FileHash -Algorithm SHA256 -LiteralPath .\AEDT.Builder.Approver.exe`，对照校验文件中同名的一行。
+2. 退出旧版审批程序，再打开新版。只更新审批界面时可以保持 AEDT 窗口打开，也无需重装 Aster。离线演示可跳过这一步。
+3. 按 Ctrl+F 搜索申请，双击待审批项进入审查。在审批历史中按处理状态筛选。按 F1 查看快捷键。
+
 <a id="aedt"></a>
 
 ## 连接已打开的 AEDT 窗口
 
-实际仿真需要另行取得 Ansys Electronics Desktop 授权。请为 [ansys-aedt-mcp 1.8.3](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.3) 创建独立虚拟环境。与 Aster 配合进行跨进程报告处理时，MCP 端也请使用 **CPython 3.12 x64**。请在 MCP 目录执行 `py -3.12 -m venv .venv`，再按 [MCP 安装指南](https://github.com/Hawse1337/ansys-aedt-mcp#quick-start) 完成后续步骤。
+实际仿真需要另行取得 Ansys Electronics Desktop 授权。请为 [ansys-aedt-mcp 1.8.4](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.4) 创建独立虚拟环境。与 Aster 配合进行跨进程报告处理时，MCP 端也请使用 **CPython 3.12 x64**。请在 MCP 目录执行 `py -3.12 -m venv .venv`，再按 [MCP 安装指南](https://github.com/Hawse1337/ansys-aedt-mcp#quick-start) 完成后续步骤。
 
 回到 Aster 的 PowerShell 窗口。根据提示，分别输入包含 `mcp_server.py` 的目录和 **MCP 虚拟环境**中 Python 解释器的完整路径。
 

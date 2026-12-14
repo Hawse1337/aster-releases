@@ -48,11 +48,21 @@ The demo scores 64 candidates on synthetic gain and bandwidth. Look for `dry dem
 
 To explore your next step, run `& $python -m aster search --help`. The `preflight` command checks a search plan offline. The `screen` and `refine` stages require a configured solver and an approved Builder.
 
+<a id="approver"></a>
+
+## Update the Windows approval app
+
+[Download AEDT Builder Approver 1.8.4](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.4/AEDT.Builder.Approver.exe) · [SHA-256 checksums](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.4/v1.8.4.SHA256SUMS.txt) · [Preview](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.4/docs/approver.png)
+
+1. In the download directory, run `Get-FileHash -Algorithm SHA256 -LiteralPath .\AEDT.Builder.Approver.exe` and compare the result with the matching filename in the checksum file.
+2. Exit the old approval app and open the new one. You can keep AEDT open and your existing Aster installation. Skip this step for the offline demo.
+3. Press Ctrl+F to search requests. Double-click a pending request to review it or filter history by decision. Press F1 for shortcuts.
+
 <a id="aedt"></a>
 
 ## Connect to an existing AEDT window
 
-Real simulations require a separate Ansys Electronics Desktop license. Set up [ansys-aedt-mcp 1.8.3](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.3) in its own virtual environment. For cross-process reporting with Aster, create the MCP environment with **CPython 3.12 x64** as well. In the [MCP setup guide](https://github.com/Hawse1337/ansys-aedt-mcp#quick-start), use `py -3.12 -m venv .venv` in the MCP directory, then follow the remaining installation steps.
+Real simulations require a separate Ansys Electronics Desktop license. Set up [ansys-aedt-mcp 1.8.4](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.4) in its own virtual environment. For cross-process reporting with Aster, create the MCP environment with **CPython 3.12 x64** as well. In the [MCP setup guide](https://github.com/Hawse1337/ansys-aedt-mcp#quick-start), use `py -3.12 -m venv .venv` in the MCP directory, then follow the remaining installation steps.
 
 Return to the Aster PowerShell session. Enter the directory containing `mcp_server.py` and the Python executable from the **MCP environment** when prompted.
 
