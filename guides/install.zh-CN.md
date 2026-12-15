@@ -1,6 +1,6 @@
 [Aster 首页](../README.zh-CN.md) / **安装指南** / [研究流程](workflow.zh-CN.md) / [分析工具](analysis.zh-CN.md) · [English](install.md)
 
-# 安装 Aster 2.0.2.post1
+# 安装 Aster 2.1.0
 
 个人和企业可按 [MIT 许可](../LICENSE) 免费使用，包括商业用途。安装完成后可直接运行离线演示。只有真实仿真需要 AEDT 授权。
 
@@ -8,15 +8,15 @@
 
 ## 在 Windows 上安装
 
-[下载安装包](https://github.com/Hawse1337/aster-releases/releases/download/v2.0.2.post1/aster-2.0.2.post1-cp312-cp312-win_amd64.whl) · [SHA-256](https://github.com/Hawse1337/aster-releases/releases/download/v2.0.2.post1/SHA256SUMS.txt)
+[下载安装包](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.0/aster-2.1.0-cp312-cp312-win_amd64.whl) · [SHA-256](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.0/SHA256SUMS.txt)
 
-请使用 **Windows x64 版 CPython 3.12**。在发布页的 **Assets** 中下载 `aster-2.0.2.post1-cp312-cp312-win_amd64.whl` 和 SHA-256 校验清单。GitHub 自动生成的 **Source code** 压缩包只包含公开指南和发行网站文件。安装 Aster 请使用 **`.whl`** 文件。
+请使用 **Windows x64 版 CPython 3.12**。在发布页的 **Assets** 中下载 `aster-2.1.0-cp312-cp312-win_amd64.whl` 和 SHA-256 校验清单。GitHub 自动生成的 **Source code** 压缩包只包含公开指南和发行网站文件。安装 Aster 请使用 **`.whl`** 文件。
 
 在下载目录打开 PowerShell，运行下列命令。第一条应显示 `CPython 3.12.x AMD64 64`，其中补丁版本号可不同。将第二条的结果与校验清单中对应文件的摘要逐字核对。如果不一致，请停止安装。
 
 ```powershell
 py -3.12 -c "import platform, struct; print(platform.python_implementation(), platform.python_version(), platform.machine(), struct.calcsize('P') * 8)"
-Get-FileHash -Algorithm SHA256 ".\aster-2.0.2.post1-cp312-cp312-win_amd64.whl"
+Get-FileHash -Algorithm SHA256 ".\aster-2.1.0-cp312-cp312-win_amd64.whl"
 ```
 
 为 Aster 创建独立环境。首次安装时需要从 Python 软件包索引下载依赖。
@@ -24,18 +24,18 @@ Get-FileHash -Algorithm SHA256 ".\aster-2.0.2.post1-cp312-cp312-win_amd64.whl"
 ```powershell
 py -3.12 -m venv .venv
 $python = ".\.venv\Scripts\python.exe"
-& $python -m pip install ".\aster-2.0.2.post1-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client]"
+& $python -m pip install ".\aster-2.1.0-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client]"
 & $python -m aster version
 ```
 
-最后一条命令应输出 `2.0.2.post1`。以下示例请在同一个 PowerShell 窗口中执行。
+最后一条命令应输出 `2.1.0`。以下示例请在同一个 PowerShell 窗口中执行。
 
 ### 选装贝叶斯优化与绘图功能
 
 使用 BoTorch 搜索时，请增加 `acquisition` 选项，它会安装 PyTorch、BoTorch 和 GPyTorch。`plot` 选项会安装 Matplotlib。以下命令会在同一环境中安装两项功能，可按需删去其中一项。
 
 ```powershell
-& $python -m pip install ".\aster-2.0.2.post1-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client,acquisition,plot]"
+& $python -m pip install ".\aster-2.1.0-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client,acquisition,plot]"
 ```
 
 ## 离线体验多目标搜索
@@ -52,7 +52,7 @@ $python = ".\.venv\Scripts\python.exe"
 
 ## 更新 Windows 审批软件
 
-[下载 AEDT Builder Approver 1.8.5](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.5/AEDT.Builder.Approver.exe) · [SHA-256 校验值](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.5/v1.8.5.SHA256SUMS.txt) · [界面预览](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.5/docs/approver.png)
+[下载 AEDT Builder Approver 1.8.6](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.6/AEDT.Builder.Approver.exe) · [SHA-256 校验值](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.6/v1.8.6.SHA256SUMS.txt) · [界面预览](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.6/docs/approver.png)
 
 1. 在下载目录运行 `Get-FileHash -Algorithm SHA256 -LiteralPath .\AEDT.Builder.Approver.exe`，对照校验文件中同名的一行。
 2. 退出旧版审批程序，再打开新版。只更新审批界面时可以保持 AEDT 窗口打开，也无需重装 Aster。离线演示可跳过这一步。
@@ -62,7 +62,7 @@ $python = ".\.venv\Scripts\python.exe"
 
 ## 连接已打开的 AEDT 窗口
 
-实际仿真需要另行取得 Ansys Electronics Desktop 授权。请为 [ansys-aedt-mcp 1.8.5](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.5) 创建独立虚拟环境。与 Aster 配合进行跨进程报告处理时，MCP 端也请使用 **CPython 3.12 x64**。请在 MCP 目录执行 `py -3.12 -m venv .venv`，再按 [MCP 安装指南](https://github.com/Hawse1337/ansys-aedt-mcp#quick-start) 完成后续步骤。
+实际仿真需要另行取得 Ansys Electronics Desktop 授权。请为 [ansys-aedt-mcp 1.8.6](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.6) 创建独立虚拟环境。与 Aster 配合进行跨进程报告处理时，MCP 端也请使用 **CPython 3.12 x64**。请在 MCP 目录执行 `py -3.12 -m venv .venv`，再按 [MCP 安装指南](https://github.com/Hawse1337/ansys-aedt-mcp#quick-start) 完成后续步骤。
 
 回到 Aster 的 PowerShell 窗口。根据提示，分别输入包含 `mcp_server.py` 的目录和 **MCP 虚拟环境**中 Python 解释器的完整路径。
 

@@ -20,7 +20,7 @@ $preview.selected.Count
 $preview.coverage.features
 ```
 
-With the default plan in **2.0.2.post1**, expect **0 solver calls** and **8 proposed candidates**. These are parameter sets. To see example scores on a separate synthetic problem, run `& $python -m aster dry-demo --samples 64`.
+With the default plan in **2.1.0**, expect **0 solver calls** and **8 proposed candidates**. These are parameter sets. To see example scores on a separate synthetic problem, run `& $python -m aster dry-demo --samples 64`.
 
 | What to inspect in the preview | What to do next |
 |---|---|
@@ -49,6 +49,23 @@ Keep the run ID, parameters, solver versions, setup and sweep with each export. 
 - **A tighter S11 threshold** can be checked against the original `result.s1p` if its frequency coverage and resolution are adequate.
 - **A different sidelobe rule** needs far-field samples at the requested frequencies and angles. Check `farfield_views.json` and explore `& $python -m aster pattern-study --help`. A screenshot alone cannot supply missing samples.
 - **A changed geometry or setup** may need another solve. For a missing export, first check whether the existing solution can supply it. Preserve both verdicts and the rule used for each.
+
+<a id="adaptive"></a>
+
+## Adaptive search and verification in 2.1.0
+
+Use fresh filenames. The first two commands preview the design space. The last two compare NSGA-II and adaptive search on a separate analytic example with six modelled time units for three verification attempts per arm. These commands do not call AEDT.
+
+```powershell
+& $python -m aster search init --case lens28_var --screening surrogate_qd --optimizer adaptive --out adaptive-plan.json
+& $python -m aster search preflight --plan adaptive-plan.json --seed 7 --out adaptive-preview.json
+& $python -m aster compare-strategies --demo --challenger adaptive --seconds 24 --reserve-seconds 6 --seed 17 --promotion marginal_hv --output comparison.json
+& $python -m aster compare-strategies --report comparison.json --breakdown
+```
+
+Read `final_breakdown` for both arms. High `selection_loss` can indicate several shortlisted designs covering the same trade-off. For high `verification_loss`, check rejections, timeouts and changes in objective values. The `marginal_hv` option favors additional objective coverage in this comparison. Existing projects keep their default selection policy.
+
+For live work, clear any approval or preflight hold in AEDT Builder Approver before resuming the saved task. Pauses with confirmed non-execution consume no solver budget. Timeouts and failed attempts still count. Use `aster.interop.create_workspace` to generate standalone evaluation files. Regenerate legacy templates in a fresh directory and keep the original project for comparison.
 
 ## Working with an AI assistant
 

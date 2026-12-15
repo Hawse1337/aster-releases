@@ -20,7 +20,7 @@ $preview.selected.Count
 $preview.coverage.features
 ```
 
-使用 **2.0.2.post1** 的默认计划，前两项应显示 **0 次求解、8 个候选**。此时只有参数组合，尚无性能结论。要体验带评分的独立模拟示例，可运行 `& $python -m aster dry-demo --samples 64`。
+使用 **2.1.0** 的默认计划，前两项应显示 **0 次求解、8 个候选**。此时只有参数组合，尚无性能结论。要体验带评分的独立模拟示例，可运行 `& $python -m aster dry-demo --samples 64`。
 
 | 预览里看到的现象 | 下一步 |
 |---|---|
@@ -49,6 +49,23 @@ $preview.coverage.features
 - **收紧 S11 门限**时，若原始 `result.s1p` 的频段和频率分辨率足够，可直接重新判定。
 - **改变旁瓣判据**时，检查 `farfield_views.json` 是否覆盖所需频率和角度。运行 `& $python -m aster pattern-study --help` 查看分析入口。只有报告截图时，无法补出缺失的采样点。
 - **改变几何或求解设置**时，可能需要重新仿真。如果只是缺少导出文件，先检查已有解能否补导。新旧判定和各自的规则都应留下。
+
+<a id="adaptive"></a>
+
+## 2.1.0 的自适应搜索与复核选点
+
+请使用新文件名。前两条命令预览设计空间。后两条命令在独立的解析示例中比较 NSGA-II 和自适应策略，每组预留 6 个模拟时间单位供 3 次复核。整个示例不调用 AEDT。
+
+```powershell
+& $python -m aster search init --case lens28_var --screening surrogate_qd --optimizer adaptive --out adaptive-plan.json
+& $python -m aster search preflight --plan adaptive-plan.json --seed 7 --out adaptive-preview.json
+& $python -m aster compare-strategies --demo --challenger adaptive --seconds 24 --reserve-seconds 6 --seed 17 --promotion marginal_hv --output comparison.json
+& $python -m aster compare-strategies --report comparison.json --breakdown
+```
+
+查看两组的 `final_breakdown`。`selection_loss` 较大时，检查入选设计是否集中在相近的性能区域。`verification_loss` 较大时，查看复核拒绝、超时和目标值变化。`marginal_hv` 优先补足未覆盖的目标区域，只影响这次对照，已有工程的默认选点方式保持不变。
+
+实际运行中，若审批软件显示等待审批或预检受阻，先处理提示，再恢复原任务。未经执行且有明确回执的暂停不占求解预算。普通超时或执行失败仍计入预算。新建评价工作区可使用 `aster.interop.create_workspace`，无需外部优化框架。旧模板需要在新目录重新生成，保留原工程作为对照。
 
 ## 与 AI 助手协作
 

@@ -12,16 +12,18 @@
 
 Suppose the S11 limit changes from −10 dB to −12 dB. If your archived sweep covers the band with enough resolution, you can recheck every design without running the solver again. A new geometry or an unsampled band may need another solve.
 
+**New in 2.1.0**　Use paired controls to check whether a design variable has the intended effect. Try adaptive search and see how much coverage changes during shortlisting and verification. Generate parameter, evaluation and scoring files in a standalone workspace. [Try the offline comparison](guides/workflow.md#adaptive)
+
 ## Get Aster
 
-**[↓ Aster 2.0.2.post1 · Windows x64](https://github.com/Hawse1337/aster-releases/releases/download/v2.0.2.post1/aster-2.0.2.post1-cp312-cp312-win_amd64.whl)**　 ·　[SHA-256](https://github.com/Hawse1337/aster-releases/releases/download/v2.0.2.post1/SHA256SUMS.txt)　 ·　[Release notes](https://github.com/Hawse1337/aster-releases/releases/latest)
+**[↓ Aster 2.1.0 · Windows x64](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.0/aster-2.1.0-cp312-cp312-win_amd64.whl)**　 ·　[SHA-256](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.0/SHA256SUMS.txt)　 ·　[Release notes](https://github.com/Hawse1337/aster-releases/releases/latest)
 
 Use **64-bit CPython 3.12**. Download the wheel and verify its checksum with the [installation guide](guides/install.md). The GitHub source archives contain public project materials. Install the **`.whl`** file. In PowerShell, from the download folder, run the following commands.
 
 ```powershell
 py -3.12 -m venv .venv
 $python = ".\.venv\Scripts\python.exe"
-& $python -m pip install ".\aster-2.0.2.post1-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client]"
+& $python -m pip install ".\aster-2.1.0-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client]"
 & $python -m aster dry-demo --samples 64
 ```
 
@@ -55,8 +57,8 @@ For screening, try stratified sampling or Latin hypercube sampling. For refineme
 
 - **[Python & CLI](guides/workflow.md)** · Prepare a study and preview the first eight candidates offline.
 - **[Agent skill](guides/install.md#skill)** · Install the bundled skill and ask an agent to check feature coverage and missing controls.
-- **[Existing AEDT window](guides/install.md#aedt)** · Select an idle window you own. Real solves require licensed AEDT, [ansys-aedt-mcp 1.8.5](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.5) and an approved Builder.
-- **[Download AEDT Builder Approver for Windows](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.5/AEDT.Builder.Approver.exe)** · Search requests, read full explanations and review approval history. [Update and verify](guides/install.md#approver)
+- **[Existing AEDT window](guides/install.md#aedt)** · Select an idle window you own. Real solves require licensed AEDT, [ansys-aedt-mcp 1.8.6](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.6) and an approved Builder.
+- **[Download AEDT Builder Approver for Windows](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.6/AEDT.Builder.Approver.exe)** · Search requests, read full explanations and review approval history. [Update and verify](guides/install.md#approver)
 - **[Offline analysis](guides/analysis.md)** · Compare multi-frequency patterns, cascade S2P and S1P files or calibrate dielectric properties from coupon data.
 
 ---

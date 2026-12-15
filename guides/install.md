@@ -1,6 +1,6 @@
 [Aster home](../README.md) / **Installation** / [Workflow](workflow.md) / [Analysis](analysis.md) · [中文](install.zh-CN.md)
 
-# Install Aster 2.0.2.post1
+# Install Aster 2.1.0
 
 Individuals and businesses can use Aster free of charge under the [MIT license](../LICENSE), including for commercial work. Run the synthetic demo without Ansys. Live simulations require a separate AEDT license.
 
@@ -8,15 +8,15 @@ Individuals and businesses can use Aster free of charge under the [MIT license](
 
 ## Install on Windows
 
-[Download wheel](https://github.com/Hawse1337/aster-releases/releases/download/v2.0.2.post1/aster-2.0.2.post1-cp312-cp312-win_amd64.whl) · [SHA-256](https://github.com/Hawse1337/aster-releases/releases/download/v2.0.2.post1/SHA256SUMS.txt)
+[Download wheel](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.0/aster-2.1.0-cp312-cp312-win_amd64.whl) · [SHA-256](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.0/SHA256SUMS.txt)
 
-Use **CPython 3.12 for Windows x64**. Under **Assets** on the release page, download `aster-2.0.2.post1-cp312-cp312-win_amd64.whl` and the SHA-256 checksum list. GitHub's automatic **Source code** archives contain public guides and the release website. The installer is the **`.whl`** file.
+Use **CPython 3.12 for Windows x64**. Under **Assets** on the release page, download `aster-2.1.0-cp312-cp312-win_amd64.whl` and the SHA-256 checksum list. GitHub's automatic **Source code** archives contain public guides and the release website. The installer is the **`.whl`** file.
 
 Open PowerShell in the download folder. Check that the first command reports `CPython 3.12.x AMD64 64` (the patch number can vary). Compare the second command's hash with the wheel's entry in the checksum list. Stop if they differ.
 
 ```powershell
 py -3.12 -c "import platform, struct; print(platform.python_implementation(), platform.python_version(), platform.machine(), struct.calcsize('P') * 8)"
-Get-FileHash -Algorithm SHA256 ".\aster-2.0.2.post1-cp312-cp312-win_amd64.whl"
+Get-FileHash -Algorithm SHA256 ".\aster-2.1.0-cp312-cp312-win_amd64.whl"
 ```
 
 Create a separate environment for Aster. The first install needs access to a Python package index for dependencies.
@@ -24,18 +24,18 @@ Create a separate environment for Aster. The first install needs access to a Pyt
 ```powershell
 py -3.12 -m venv .venv
 $python = ".\.venv\Scripts\python.exe"
-& $python -m pip install ".\aster-2.0.2.post1-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client]"
+& $python -m pip install ".\aster-2.1.0-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client]"
 & $python -m aster version
 ```
 
-The last command should print `2.0.2.post1`. Run the remaining examples in the same PowerShell session.
+The last command should print `2.1.0`. Run the remaining examples in the same PowerShell session.
 
 ### Optional Bayesian optimization and plotting
 
 For BoTorch-based search, add the `acquisition` extra. It installs PyTorch, BoTorch and GPyTorch. The `plot` extra adds Matplotlib. The following command installs both in the same environment. You can omit either extra if you do not need it.
 
 ```powershell
-& $python -m pip install ".\aster-2.0.2.post1-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client,acquisition,plot]"
+& $python -m pip install ".\aster-2.1.0-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client,acquisition,plot]"
 ```
 
 ## Try a search offline
@@ -52,7 +52,7 @@ To explore your next step, run `& $python -m aster search --help`. The `prefligh
 
 ## Update the Windows approval app
 
-[Download AEDT Builder Approver 1.8.5](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.5/AEDT.Builder.Approver.exe) · [SHA-256 checksums](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.5/v1.8.5.SHA256SUMS.txt) · [Preview](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.5/docs/approver.png)
+[Download AEDT Builder Approver 1.8.6](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.6/AEDT.Builder.Approver.exe) · [SHA-256 checksums](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.6/v1.8.6.SHA256SUMS.txt) · [Preview](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.6/docs/approver.png)
 
 1. In the download directory, run `Get-FileHash -Algorithm SHA256 -LiteralPath .\AEDT.Builder.Approver.exe` and compare the result with the matching filename in the checksum file.
 2. Exit the old approval app and open the new one. You can keep AEDT open and your existing Aster installation. Skip this step for the offline demo.
@@ -62,7 +62,7 @@ To explore your next step, run `& $python -m aster search --help`. The `prefligh
 
 ## Connect to an existing AEDT window
 
-Real simulations require a separate Ansys Electronics Desktop license. Set up [ansys-aedt-mcp 1.8.5](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.5) in its own virtual environment. For cross-process reporting with Aster, create the MCP environment with **CPython 3.12 x64** as well. In the [MCP setup guide](https://github.com/Hawse1337/ansys-aedt-mcp#quick-start), use `py -3.12 -m venv .venv` in the MCP directory, then follow the remaining installation steps.
+Real simulations require a separate Ansys Electronics Desktop license. Set up [ansys-aedt-mcp 1.8.6](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.6) in its own virtual environment. For cross-process reporting with Aster, create the MCP environment with **CPython 3.12 x64** as well. In the [MCP setup guide](https://github.com/Hawse1337/ansys-aedt-mcp#quick-start), use `py -3.12 -m venv .venv` in the MCP directory, then follow the remaining installation steps.
 
 Return to the Aster PowerShell session. Enter the directory containing `mcp_server.py` and the Python executable from the **MCP environment** when prompted.
 
