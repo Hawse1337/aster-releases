@@ -52,17 +52,17 @@ To explore your next step, run `& $python -m aster search --help`. The `prefligh
 
 ## Update the Windows approval app
 
-[Download AEDT Builder Approver 1.8.4](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.4/AEDT.Builder.Approver.exe) · [SHA-256 checksums](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.4/v1.8.4.SHA256SUMS.txt) · [Preview](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.4/docs/approver.png)
+[Download AEDT Builder Approver 1.8.5](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.5/AEDT.Builder.Approver.exe) · [SHA-256 checksums](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.5/v1.8.5.SHA256SUMS.txt) · [Preview](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.5/docs/approver.png)
 
 1. In the download directory, run `Get-FileHash -Algorithm SHA256 -LiteralPath .\AEDT.Builder.Approver.exe` and compare the result with the matching filename in the checksum file.
 2. Exit the old approval app and open the new one. You can keep AEDT open and your existing Aster installation. Skip this step for the offline demo.
-3. Press Ctrl+F to search requests. Double-click a pending request to review it or filter history by decision. Press F1 for shortcuts.
+3. Press Ctrl+F to search requests. Double-click a pending request to review it or filter history by decision. Press F1 for shortcuts. In approval history and optimization runs, use Ctrl+A to select visible rows and Delete to review a batch removal. Pending requests stay visible. Removing run entries only changes your own list.
 
 <a id="aedt"></a>
 
 ## Connect to an existing AEDT window
 
-Real simulations require a separate Ansys Electronics Desktop license. Set up [ansys-aedt-mcp 1.8.4](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.4) in its own virtual environment. For cross-process reporting with Aster, create the MCP environment with **CPython 3.12 x64** as well. In the [MCP setup guide](https://github.com/Hawse1337/ansys-aedt-mcp#quick-start), use `py -3.12 -m venv .venv` in the MCP directory, then follow the remaining installation steps.
+Real simulations require a separate Ansys Electronics Desktop license. Set up [ansys-aedt-mcp 1.8.5](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.5) in its own virtual environment. For cross-process reporting with Aster, create the MCP environment with **CPython 3.12 x64** as well. In the [MCP setup guide](https://github.com/Hawse1337/ansys-aedt-mcp#quick-start), use `py -3.12 -m venv .venv` in the MCP directory, then follow the remaining installation steps.
 
 Return to the Aster PowerShell session. Enter the directory containing `mcp_server.py` and the Python executable from the **MCP environment** when prompted.
 
@@ -85,6 +85,8 @@ $created = Read-Host "Exact create_time"
 ```
 
 Confirm the PID in the Windows prompt. If a solve is running, leave the window alone. With `read_only` access, use the [MCP client](https://github.com/Hawse1337/ansys-aedt-mcp/blob/main/docs/CLIENTS.md) tool `read_existing_report` with that PID to list reports on the active design. With `guarded` access, normal Builder approvals and solve checks still apply.
+
+On an idle `guarded` window, `export_report_image` accepts `report_specs` for the active HFSS design. Choose unused report names and fresh local image paths. If `run_approved_builder` returns `BUILDER_PROJECT_PREFLIGHT`, the script has not run. Leave the window open and choose an empty one, or omit both `pid` and `port` for a separate session.
 
 When finished, withdraw the grant. The project and AEDT window stay open.
 

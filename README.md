@@ -55,8 +55,8 @@ For screening, try stratified sampling or Latin hypercube sampling. For refineme
 
 - **[Python & CLI](guides/workflow.md)** · Prepare a study and preview the first eight candidates offline.
 - **[Agent skill](guides/install.md#skill)** · Install the bundled skill and ask an agent to check feature coverage and missing controls.
-- **[Existing AEDT window](guides/install.md#aedt)** · Select an idle window you own. Real solves require licensed AEDT, [ansys-aedt-mcp 1.8.4](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.4) and an approved Builder.
-- **[Download AEDT Builder Approver for Windows](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.4/AEDT.Builder.Approver.exe)** · Search requests, read full explanations and review approval history. [Update and verify](guides/install.md#approver)
+- **[Existing AEDT window](guides/install.md#aedt)** · Select an idle window you own. Real solves require licensed AEDT, [ansys-aedt-mcp 1.8.5](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.5) and an approved Builder.
+- **[Download AEDT Builder Approver for Windows](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.5/AEDT.Builder.Approver.exe)** · Search requests, read full explanations and review approval history. [Update and verify](guides/install.md#approver)
 - **[Offline analysis](guides/analysis.md)** · Compare multi-frequency patterns, cascade S2P and S1P files or calibrate dielectric properties from coupon data.
 
 ---
