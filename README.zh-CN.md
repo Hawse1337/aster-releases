@@ -59,8 +59,8 @@ $python = ".\.venv\Scripts\python.exe"
 
 - **[Python 与命令行](guides/workflow.zh-CN.md)** · 用内置案例建立计划，离线预览首批 8 个候选。
 - **[AI 助手技能](guides/install.zh-CN.md#skill)** · 从安装包导出技能，让助手检查特征覆盖和缺失的对照。
-- **[接入已有 AEDT 窗口](guides/install.zh-CN.md#aedt)** · 选择本人拥有的空闲窗口。真实仿真需获得 AEDT 授权，配置 [ansys-aedt-mcp 1.8.7](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.7) 并使用已批准的 Builder。
-- **[下载 Windows 审批软件](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.7/AEDT.Builder.Approver.exe)** · 在 AEDT Builder Approver 中审查申请，按 Ctrl+4 查看任务排队原因。[更新步骤与校验](guides/install.zh-CN.md#approver) · [配置仿真调度](guides/install.zh-CN.md#scheduling)
+- **[接入已有 AEDT 窗口](guides/install.zh-CN.md#aedt)** · 选择本人拥有的空闲窗口。真实仿真需获得 AEDT 授权，配置 [ansys-aedt-mcp 1.8.8](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.8) 并使用已批准的 Builder。
+- **[下载 Windows 审批软件](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.8/AEDT.Builder.Approver.exe)** · 在 AEDT Builder Approver 中审查申请，按 Ctrl+4 查看任务排队原因。[更新步骤与校验](guides/install.zh-CN.md#approver) · [配置仿真调度](guides/install.zh-CN.md#scheduling)
 - **[离线分析工具](guides/analysis.zh-CN.md)** · 复核多频方向图、级联 S2P 匹配网络与 S1P 天线，或用试片数据校准介质参数。
 
 ---

@@ -52,7 +52,7 @@ To explore your next step, run `& $python -m aster search --help`. The `prefligh
 
 ## Update the Windows approval app
 
-[Download AEDT Builder Approver 1.8.7](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.7/AEDT.Builder.Approver.exe) · [SHA-256 checksums](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.7/v1.8.7.SHA256SUMS.txt) · [Preview](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.7/docs/approver.png)
+[Download AEDT Builder Approver 1.8.8](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.8/AEDT.Builder.Approver.exe) · [SHA-256 checksums](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.8/v1.8.8.SHA256SUMS.txt) · [Preview](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.8/docs/approver.png)
 
 1. In the download directory, run `Get-FileHash -Algorithm SHA256 -LiteralPath .\AEDT.Builder.Approver.exe` and compare the result with the matching filename in the checksum file.
 2. Exit the old approval app and open the new one. You can keep AEDT open and your existing Aster installation. Skip this step for the offline demo.
@@ -62,7 +62,7 @@ To explore your next step, run `& $python -m aster search --help`. The `prefligh
 
 ## Connect Aster to AEDT
 
-Real simulations require a separate Ansys Electronics Desktop license. Set up [ansys-aedt-mcp 1.8.7](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.7) in its own virtual environment. For cross-process reporting with Aster, create the MCP environment with **CPython 3.12 x64** as well. In the [MCP setup guide](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.7/README.md#quick-start), use `py -3.12 -m venv .venv` in the MCP directory, then follow the remaining installation steps.
+Real simulations require a separate Ansys Electronics Desktop license. Set up [ansys-aedt-mcp 1.8.8](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.8) in its own virtual environment. For cross-process reporting with Aster, create the MCP environment with **CPython 3.12 x64** as well. In the [MCP setup guide](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.8/README.md#quick-start), use `py -3.12 -m venv .venv` in the MCP directory, then follow the remaining installation steps.
 
 Return to the Aster PowerShell session. Enter the directory containing `mcp_server.py` and the Python executable from the **MCP environment** when prompted.
 
@@ -88,7 +88,7 @@ $created = Read-Host "Exact create_time"
 & $python -m aster session adopt --pid $aedtPid --expected-create-time $created
 ```
 
-Confirm the PID in the Windows prompt. If a solve is running, leave the window alone. With `read_only` access, use the [MCP client](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.7/docs/CLIENTS.md) tool `read_existing_report` with that PID to list reports on the active design. With `guarded` access, normal Builder approvals and solve checks still apply.
+Confirm the PID in the Windows prompt. If a solve is running, leave the window alone. With `read_only` access, use the [MCP client](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.8/docs/CLIENTS.md) tool `read_existing_report` with that PID to list reports on the active design. With `guarded` access, normal Builder approvals and solve checks still apply.
 
 On an idle `guarded` window, `export_report_image` accepts `report_specs` for the active HFSS design. Choose unused report names and fresh local image paths. If `run_approved_builder` returns `BUILDER_PROJECT_PREFLIGHT`, the script has not run. Leave the window open and choose an empty one, or omit both `pid` and `port` for a separate session.
 
@@ -102,13 +102,13 @@ When finished, withdraw the grant. The project and AEDT window stay open.
 
 ## Schedule jobs by CPU and memory
 
-**By default, the scheduler runs one job at a time.** For parallel screening, update both the approval app and the MCP server to 1.8.7. Reload the server in your MCP client and let old workers finish before switching them over. Use the same MCP state directory for the app, server and workers so they share one queue.
+**By default, the scheduler runs one job at a time.** For parallel screening, update both the approval app and the MCP server to 1.8.8. Reload the server in your MCP client and let old workers finish before switching them over. Use the same MCP state directory for the app, server and workers so they share one queue.
 
 1. Press **Ctrl+4** in AEDT Builder Approver to open **仿真调度** (simulation scheduling). Check CPU load, available memory, reservations and waiting jobs.
 2. Set the concurrency limit to two jobs if your AEDT and HPC licenses permit. Set the CPU threshold, default cores, memory reserved for the system and estimated peak memory per job in GiB. Allow for mesh refinement peaks. The scheduler checks these estimates before starting work. Actual memory use can be higher.
 3. Select **允许并发** (allow concurrency) and **应用设置** (apply settings). Select a queued job to see why it is waiting. **暂停新任务** (pause new jobs) leaves running jobs alone.
 
-The MCP tool `get_resource_status` reports `available_slots`, `jobs` and `reason`. Other applications can reduce available CPU and memory even when the queue is empty. [See the scheduling panel](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.7/docs/resource-scheduling-demo.png) · [Start and resume parallel screening](workflow.md#parallel)
+The MCP tool `get_resource_status` reports `available_slots`, `jobs` and `reason`. Other applications can reduce available CPU and memory even when the queue is empty. [See the scheduling panel](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.8/docs/resource-scheduling-demo.png) · [Start and resume parallel screening](workflow.md#parallel)
 
 ## Common questions
 

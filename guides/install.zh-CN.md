@@ -52,7 +52,7 @@ $python = ".\.venv\Scripts\python.exe"
 
 ## 更新 Windows 审批软件
 
-[下载 AEDT Builder Approver 1.8.7](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.7/AEDT.Builder.Approver.exe) · [SHA-256 校验值](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.7/v1.8.7.SHA256SUMS.txt) · [界面预览](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.7/docs/approver.png)
+[下载 AEDT Builder Approver 1.8.8](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.8/AEDT.Builder.Approver.exe) · [SHA-256 校验值](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.8/v1.8.8.SHA256SUMS.txt) · [界面预览](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.8/docs/approver.png)
 
 1. 在下载目录运行 `Get-FileHash -Algorithm SHA256 -LiteralPath .\AEDT.Builder.Approver.exe`，对照校验文件中同名的一行。
 2. 退出旧版审批程序，再打开新版。只更新审批界面时可以保持 AEDT 窗口打开，也无需重装 Aster。离线演示可跳过这一步。
@@ -62,7 +62,7 @@ $python = ".\.venv\Scripts\python.exe"
 
 ## 让 Aster 连接 AEDT
 
-实际仿真需要另行取得 Ansys Electronics Desktop 授权。请为 [ansys-aedt-mcp 1.8.7](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.7) 创建独立虚拟环境。与 Aster 配合进行跨进程报告处理时，MCP 端也请使用 **CPython 3.12 x64**。请在 MCP 目录执行 `py -3.12 -m venv .venv`，再按 [MCP 安装指南](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.7/README.md#quick-start) 完成后续步骤。
+实际仿真需要另行取得 Ansys Electronics Desktop 授权。请为 [ansys-aedt-mcp 1.8.8](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.8) 创建独立虚拟环境。与 Aster 配合进行跨进程报告处理时，MCP 端也请使用 **CPython 3.12 x64**。请在 MCP 目录执行 `py -3.12 -m venv .venv`，再按 [MCP 安装指南](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.8/README.md#quick-start) 完成后续步骤。
 
 回到 Aster 的 PowerShell 窗口。根据提示，分别输入包含 `mcp_server.py` 的目录和 **MCP 虚拟环境**中 Python 解释器的完整路径。
 
@@ -88,7 +88,7 @@ $created = Read-Host "完整的 create_time"
 & $python -m aster session adopt --pid $aedtPid --expected-create-time $created
 ```
 
-在 Windows 弹窗中核对进程号后确认。如果窗口正在求解，请等待求解完成。返回 `read_only` 时，可通过 [MCP 客户端](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.7/docs/CLIENTS.md) 调用 `read_existing_report`，传入该 PID 即可列出当前设计已有的报告。返回 `guarded` 时，建模和仿真仍需遵守原有的 Builder 审批与求解规则。
+在 Windows 弹窗中核对进程号后确认。如果窗口正在求解，请等待求解完成。返回 `read_only` 时，可通过 [MCP 客户端](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.8/docs/CLIENTS.md) 调用 `read_existing_report`，传入该 PID 即可列出当前设计已有的报告。返回 `guarded` 时，建模和仿真仍需遵守原有的 Builder 审批与求解规则。
 
 在空闲的 `guarded` 窗口中，`export_report_image` 可用 `report_specs` 导出当前 HFSS 设计的自定义报表图片。请使用新报表名和新的本地图片路径。若 `run_approved_builder` 返回 `BUILDER_PROJECT_PREFLIGHT`，脚本尚未运行。保留原窗口，改用空窗口，或省略 `pid` 和 `port` 让 MCP 启动独立会话。
 
@@ -102,13 +102,13 @@ $created = Read-Host "完整的 create_time"
 
 ## 按 CPU 和内存余量调度仿真
 
-**默认一次只运行一个任务。** 如需并行粗筛，请将审批软件和 MCP 服务一并更新至 1.8.7。在客户端重新加载 MCP，等旧版后台进程空闲后再切换。请让审批软件、服务和后台进程使用相同的 MCP 状态目录，以共享队列。
+**默认一次只运行一个任务。** 如需并行粗筛，请将审批软件和 MCP 服务一并更新至 1.8.8。在客户端重新加载 MCP，等旧版后台进程空闲后再切换。请让审批软件、服务和后台进程使用相同的 MCP 状态目录，以共享队列。
 
 1. 在 AEDT Builder Approver 按 **Ctrl+4** 打开「仿真调度」，查看 CPU 负载、可用内存、预留量和等待中的任务。
 2. 在 AEDT 和 HPC 许可允许的范围内，可先将最大并发数设为 2。设置 CPU 阈值、默认核数、系统保留内存和每项任务预计占用的内存（GiB）。估算时给网格自适应阶段的峰值留足余量。调度器在启动前检查这些估值，实际内存占用可能更高。
 3. 勾选「允许并发」，点击「应用设置」。选中排队任务可查看等待原因。「暂停新任务」会让运行中的任务继续完成。
 
-调用 MCP 工具 `get_resource_status` 可查看剩余名额（`available_slots`）、任务（`jobs`）和等待原因（`reason`）。即使队列为空，其他程序也可能占用 CPU 和内存。[查看调度界面](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.7/docs/resource-scheduling-demo.png) · [启动和恢复并行粗筛](workflow.zh-CN.md#parallel)
+调用 MCP 工具 `get_resource_status` 可查看剩余名额（`available_slots`）、任务（`jobs`）和等待原因（`reason`）。即使队列为空，其他程序也可能占用 CPU 和内存。[查看调度界面](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.8/docs/resource-scheduling-demo.png) · [启动和恢复并行粗筛](workflow.zh-CN.md#parallel)
 
 ## 常见问题
 
