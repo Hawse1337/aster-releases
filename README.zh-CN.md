@@ -12,18 +12,20 @@
 
 比如，S11 验收门限从 −10 dB 收紧到 −12 dB。只要原始扫频覆盖目标频段、采样足够密，就能重新判定已有方案，无需逐个重算。如果改了几何，或者原数据没有覆盖新频段，才需要考虑补算。
 
-**2.1.0 新增**　用成对对照检查设计变量是否生效，按预算开展自适应搜索，并区分复核选点造成的覆盖损失与高精度结果的变化。参数、评价和评分工作区可独立生成。[离线试用新功能](guides/workflow.zh-CN.md#adaptive)
+**2.1.1 新增**　可在多个专用 AEDT 会话中[并行粗筛候选方案](guides/workflow.zh-CN.md#parallel)。在审批软件中设定启动任务所需的 CPU 和内存余量。资源不足时，待余量恢复后可从已保存的队列续跑。粗筛默认串行，精搜仍为串行。
+
+**2.1.0 新增**　用成对对照检查设计变量是否生效，按预算开展自适应搜索，并区分复核选点造成的覆盖损失与高精度结果的变化。参数、评价和评分工作区可独立生成。[离线试用自适应搜索](guides/workflow.zh-CN.md#adaptive)
 
 ## 下载与安装
 
-**[↓ Aster 2.1.0 · Windows x64](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.0/aster-2.1.0-cp312-cp312-win_amd64.whl)**　 ·　[SHA-256](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.0/SHA256SUMS.txt)　 ·　[发行说明](https://github.com/Hawse1337/aster-releases/releases/latest)
+**[↓ Aster 2.1.1 · Windows x64](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.1/aster-2.1.1-cp312-cp312-win_amd64.whl)**　 ·　[SHA-256](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.1/SHA256SUMS.txt)　 ·　[发行说明](https://github.com/Hawse1337/aster-releases/releases/latest)
 
 请使用 **64 位 CPython 3.12**。下载后按[安装指南](guides/install.zh-CN.md)核对 SHA-256。GitHub 自动生成的 Source code 压缩包只包含公开介绍资料，安装请选择 **`.whl`** 文件。核对无误后在下载目录打开 PowerShell。
 
 ```powershell
 py -3.12 -m venv .venv
 $python = ".\.venv\Scripts\python.exe"
-& $python -m pip install ".\aster-2.1.0-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client]"
+& $python -m pip install ".\aster-2.1.1-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client]"
 & $python -m aster dry-demo --samples 64
 ```
 
@@ -46,7 +48,7 @@ $python = ".\.venv\Scripts\python.exe"
 | 阶段 | 关键判断 |
 |:--|:--|
 | **01　设计** | 定义参数、约束和目标。预检条件变量、联动边界与实际几何，确认关键特征确实有变化。 |
-| **02　求解** | 先建立基线并分配预算。粗筛保留不同设计，再在指定的 AEDT 会话中精搜。 |
+| **02　求解** | 先建立基线并分配预算。在一个或多个专用 AEDT 会话中粗筛，再用一个会话精搜。 |
 | **03　归档** | 让运行编号与参数、Touchstone 文件、远场网格和原生报告对应。失败的运行也记录原因。 |
 | **04　验收** | 按统一标准验收匹配、增益和旁瓣，明确区分预测、仿真与实物测量。 |
 | **05　重评** | 用新判据复核存档。缺数据时先检查原有解能否补导，再决定是否重新仿真。 |
@@ -57,8 +59,8 @@ $python = ".\.venv\Scripts\python.exe"
 
 - **[Python 与命令行](guides/workflow.zh-CN.md)** · 用内置案例建立计划，离线预览首批 8 个候选。
 - **[AI 助手技能](guides/install.zh-CN.md#skill)** · 从安装包导出技能，让助手检查特征覆盖和缺失的对照。
-- **[接入已有 AEDT 窗口](guides/install.zh-CN.md#aedt)** · 选择本人拥有的空闲窗口。真实仿真需获得 AEDT 授权，配置 [ansys-aedt-mcp 1.8.6](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.6) 并使用已批准的 Builder。
-- **[下载 Windows 审批软件](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.6/AEDT.Builder.Approver.exe)** · 在 AEDT Builder Approver 中搜索申请、查看完整原因和审批历史。[更新步骤与校验](guides/install.zh-CN.md#approver)
+- **[接入已有 AEDT 窗口](guides/install.zh-CN.md#aedt)** · 选择本人拥有的空闲窗口。真实仿真需获得 AEDT 授权，配置 [ansys-aedt-mcp 1.8.7](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.7) 并使用已批准的 Builder。
+- **[下载 Windows 审批软件](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.7/AEDT.Builder.Approver.exe)** · 在 AEDT Builder Approver 中审查申请，按 Ctrl+4 查看任务排队原因。[更新步骤与校验](guides/install.zh-CN.md#approver) · [配置仿真调度](guides/install.zh-CN.md#scheduling)
 - **[离线分析工具](guides/analysis.zh-CN.md)** · 复核多频方向图、级联 S2P 匹配网络与 S1P 天线，或用试片数据校准介质参数。
 
 ---

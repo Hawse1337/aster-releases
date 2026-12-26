@@ -1,22 +1,22 @@
 [Aster 首页](../README.zh-CN.md) / **安装指南** / [研究流程](workflow.zh-CN.md) / [分析工具](analysis.zh-CN.md) · [English](install.md)
 
-# 安装 Aster 2.1.0
+# 安装 Aster 2.1.1
 
 个人和企业可按 [MIT 许可](../LICENSE) 免费使用，包括商业用途。安装完成后可直接运行离线演示。只有真实仿真需要 AEDT 授权。
 
-[连接 AEDT](#aedt) · [安装 AI 技能](#skill)
+[连接 AEDT](#aedt) · [配置仿真调度](#scheduling) · [安装 AI 技能](#skill)
 
 ## 在 Windows 上安装
 
-[下载安装包](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.0/aster-2.1.0-cp312-cp312-win_amd64.whl) · [SHA-256](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.0/SHA256SUMS.txt)
+[下载安装包](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.1/aster-2.1.1-cp312-cp312-win_amd64.whl) · [SHA-256](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.1/SHA256SUMS.txt)
 
-请使用 **Windows x64 版 CPython 3.12**。在发布页的 **Assets** 中下载 `aster-2.1.0-cp312-cp312-win_amd64.whl` 和 SHA-256 校验清单。GitHub 自动生成的 **Source code** 压缩包只包含公开指南和发行网站文件。安装 Aster 请使用 **`.whl`** 文件。
+请使用 **Windows x64 版 CPython 3.12**。在发布页的 **Assets** 中下载 `aster-2.1.1-cp312-cp312-win_amd64.whl` 和 SHA-256 校验清单。GitHub 自动生成的 **Source code** 压缩包只包含公开指南和发行网站文件。安装 Aster 请使用 **`.whl`** 文件。
 
 在下载目录打开 PowerShell，运行下列命令。第一条应显示 `CPython 3.12.x AMD64 64`，其中补丁版本号可不同。将第二条的结果与校验清单中对应文件的摘要逐字核对。如果不一致，请停止安装。
 
 ```powershell
 py -3.12 -c "import platform, struct; print(platform.python_implementation(), platform.python_version(), platform.machine(), struct.calcsize('P') * 8)"
-Get-FileHash -Algorithm SHA256 ".\aster-2.1.0-cp312-cp312-win_amd64.whl"
+Get-FileHash -Algorithm SHA256 ".\aster-2.1.1-cp312-cp312-win_amd64.whl"
 ```
 
 为 Aster 创建独立环境。首次安装时需要从 Python 软件包索引下载依赖。
@@ -24,18 +24,18 @@ Get-FileHash -Algorithm SHA256 ".\aster-2.1.0-cp312-cp312-win_amd64.whl"
 ```powershell
 py -3.12 -m venv .venv
 $python = ".\.venv\Scripts\python.exe"
-& $python -m pip install ".\aster-2.1.0-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client]"
+& $python -m pip install ".\aster-2.1.1-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client]"
 & $python -m aster version
 ```
 
-最后一条命令应输出 `2.1.0`。以下示例请在同一个 PowerShell 窗口中执行。
+最后一条命令应输出 `2.1.1`。以下示例请在同一个 PowerShell 窗口中执行。
 
 ### 选装贝叶斯优化与绘图功能
 
 使用 BoTorch 搜索时，请增加 `acquisition` 选项，它会安装 PyTorch、BoTorch 和 GPyTorch。`plot` 选项会安装 Matplotlib。以下命令会在同一环境中安装两项功能，可按需删去其中一项。
 
 ```powershell
-& $python -m pip install ".\aster-2.1.0-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client,acquisition,plot]"
+& $python -m pip install ".\aster-2.1.1-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client,acquisition,plot]"
 ```
 
 ## 离线体验多目标搜索
@@ -52,7 +52,7 @@ $python = ".\.venv\Scripts\python.exe"
 
 ## 更新 Windows 审批软件
 
-[下载 AEDT Builder Approver 1.8.6](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.6/AEDT.Builder.Approver.exe) · [SHA-256 校验值](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.6/v1.8.6.SHA256SUMS.txt) · [界面预览](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.6/docs/approver.png)
+[下载 AEDT Builder Approver 1.8.7](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.7/AEDT.Builder.Approver.exe) · [SHA-256 校验值](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.7/v1.8.7.SHA256SUMS.txt) · [界面预览](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.7/docs/approver.png)
 
 1. 在下载目录运行 `Get-FileHash -Algorithm SHA256 -LiteralPath .\AEDT.Builder.Approver.exe`，对照校验文件中同名的一行。
 2. 退出旧版审批程序，再打开新版。只更新审批界面时可以保持 AEDT 窗口打开，也无需重装 Aster。离线演示可跳过这一步。
@@ -60,9 +60,9 @@ $python = ".\.venv\Scripts\python.exe"
 
 <a id="aedt"></a>
 
-## 连接已打开的 AEDT 窗口
+## 让 Aster 连接 AEDT
 
-实际仿真需要另行取得 Ansys Electronics Desktop 授权。请为 [ansys-aedt-mcp 1.8.6](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.6) 创建独立虚拟环境。与 Aster 配合进行跨进程报告处理时，MCP 端也请使用 **CPython 3.12 x64**。请在 MCP 目录执行 `py -3.12 -m venv .venv`，再按 [MCP 安装指南](https://github.com/Hawse1337/ansys-aedt-mcp#quick-start) 完成后续步骤。
+实际仿真需要另行取得 Ansys Electronics Desktop 授权。请为 [ansys-aedt-mcp 1.8.7](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.7) 创建独立虚拟环境。与 Aster 配合进行跨进程报告处理时，MCP 端也请使用 **CPython 3.12 x64**。请在 MCP 目录执行 `py -3.12 -m venv .venv`，再按 [MCP 安装指南](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.7/README.md#quick-start) 完成后续步骤。
 
 回到 Aster 的 PowerShell 窗口。根据提示，分别输入包含 `mcp_server.py` 的目录和 **MCP 虚拟环境**中 Python 解释器的完整路径。
 
@@ -76,7 +76,11 @@ $env:ASTER_VENV_PYTHON = Read-Host "MCP 环境中 python.exe 的完整路径"
 
 核对检测到的 AEDT 程序路径和版本。若电脑上有多个版本，可用 `ASTER_AEDT_EXE` 和 `ASTER_AEDT_VERSION` 指定目标版本。若 MCP 客户端使用了自定义状态目录，请将 `ASTER_GUARD_STATE_DIR` 设为同一目录。
 
-列出会话不会连接 AEDT。选择自己账户下的**一个空闲窗口**，从同一行复制 `pid` 和完整的 `create_time`。
+列出会话不会连接 AEDT。若要[并行粗筛](#scheduling)，请跳过下面的接管步骤，改用 MCP 启动的专用会话。
+
+### 使用已打开的窗口
+
+选择自己账户下的**一个空闲窗口**，从同一行复制 `pid` 和完整的 `create_time`。
 
 ```powershell
 $aedtPid = Read-Host "所选窗口的 AEDT 进程号"
@@ -84,7 +88,7 @@ $created = Read-Host "完整的 create_time"
 & $python -m aster session adopt --pid $aedtPid --expected-create-time $created
 ```
 
-在 Windows 弹窗中核对进程号后确认。如果窗口正在求解，请等待求解完成。返回 `read_only` 时，可通过 [MCP 客户端](https://github.com/Hawse1337/ansys-aedt-mcp/blob/main/docs/CLIENTS.md) 调用 `read_existing_report`，传入该 PID 即可列出当前设计已有的报告。返回 `guarded` 时，建模和仿真仍需遵守原有的 Builder 审批与求解规则。
+在 Windows 弹窗中核对进程号后确认。如果窗口正在求解，请等待求解完成。返回 `read_only` 时，可通过 [MCP 客户端](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.7/docs/CLIENTS.md) 调用 `read_existing_report`，传入该 PID 即可列出当前设计已有的报告。返回 `guarded` 时，建模和仿真仍需遵守原有的 Builder 审批与求解规则。
 
 在空闲的 `guarded` 窗口中，`export_report_image` 可用 `report_specs` 导出当前 HFSS 设计的自定义报表图片。请使用新报表名和新的本地图片路径。若 `run_approved_builder` 返回 `BUILDER_PROJECT_PREFLIGHT`，脚本尚未运行。保留原窗口，改用空窗口，或省略 `pid` 和 `port` 让 MCP 启动独立会话。
 
@@ -93,6 +97,18 @@ $created = Read-Host "完整的 create_time"
 ```powershell
 & $python -m aster session release --pid $aedtPid --expected-create-time $created
 ```
+
+<a id="scheduling"></a>
+
+## 按 CPU 和内存余量调度仿真
+
+**默认一次只运行一个任务。** 如需并行粗筛，请将审批软件和 MCP 服务一并更新至 1.8.7。在客户端重新加载 MCP，等旧版后台进程空闲后再切换。请让审批软件、服务和后台进程使用相同的 MCP 状态目录，以共享队列。
+
+1. 在 AEDT Builder Approver 按 **Ctrl+4** 打开「仿真调度」，查看 CPU 负载、可用内存、预留量和等待中的任务。
+2. 在 AEDT 和 HPC 许可允许的范围内，可先将最大并发数设为 2。设置 CPU 阈值、默认核数、系统保留内存和每项任务预计占用的内存（GiB）。估算时给网格自适应阶段的峰值留足余量。调度器在启动前检查这些估值，实际内存占用可能更高。
+3. 勾选「允许并发」，点击「应用设置」。选中排队任务可查看等待原因。「暂停新任务」会让运行中的任务继续完成。
+
+调用 MCP 工具 `get_resource_status` 可查看剩余名额（`available_slots`）、任务（`jobs`）和等待原因（`reason`）。即使队列为空，其他程序也可能占用 CPU 和内存。[查看调度界面](https://github.com/Hawse1337/ansys-aedt-mcp/blob/v1.8.7/docs/resource-scheduling-demo.png) · [启动和恢复并行粗筛](workflow.zh-CN.md#parallel)
 
 ## 常见问题
 

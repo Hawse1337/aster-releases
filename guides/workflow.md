@@ -20,7 +20,7 @@ $preview.selected.Count
 $preview.coverage.features
 ```
 
-With the default plan in **2.1.0**, expect **0 solver calls** and **8 proposed candidates**. These are parameter sets. To see example scores on a separate synthetic problem, run `& $python -m aster dry-demo --samples 64`.
+With the default plan in **2.1.1**, expect **0 solver calls** and **8 proposed candidates**. These are parameter sets. To see example scores on a separate synthetic problem, run `& $python -m aster dry-demo --samples 64`.
 
 | What to inspect in the preview | What to do next |
 |---|---|
@@ -40,7 +40,34 @@ Divide the budget in `plan.json` among screening (`screening_candidates`), refin
 | Refine | Begin with `auto`. For an explicit comparison, try NSGA-II or NSGA-III. For costly continuous studies with sufficient training data, consider constrained Bayesian search with the `acquisition` extra. |
 | Select | Compare feasible designs on the Pareto front. If one has higher gain and the other more bandwidth, carry the trade-off into verification. Use the same budget and acceptance criteria when comparing strategies. |
 
-Run `& $python -m aster search init --help` for strategy names. For a live study, follow the [AEDT setup guide](install.md), record physical predictions, verify one idle session and confirm the approved Builder and remaining budget. Register a compatible baseline with `search baseline` before `search screen` and `search refine`. Those last two stages can spend solver time.
+Run `& $python -m aster search init --help` for strategy names. For a live study, follow the [AEDT setup guide](install.md#aedt), record physical predictions and confirm the approved Builder and remaining budget. Register a compatible baseline with `search baseline` before `search screen` and `search refine`. Those last two stages can spend solver time.
+
+<a id="parallel"></a>
+
+### Screen candidates in parallel with Aster 2.1.1
+
+Screening defaults to one AEDT session. Only `search screen` supports `--parallel-pids`. Refinement stays serial. To run two candidates at once, start with a study that already has a registered baseline and an approved Builder.
+
+1. [Enable scheduling in AEDT Builder Approver](install.md#scheduling). Use the MCP tool `launch_aedt` to start two dedicated sessions. Run `& $python -m aster session list` in the Aster PowerShell session. Select two distinct, idle managed processes with no projects open. Adopted windows are ineligible.
+2. Keep the study's `campaign_id`, `campaign_dir`, `builder_id`, `project_path` and `outdir_root` in `builder.json`. Set `pid` to the first selected PID, remove `port` and point `physics_contract` at the pre-registered JSON file. Each attempt needs its own working directory and project copy.
+3. **If the Builder only saves the project**, set `design` in `builder.json` and save the copy inside the attempt directory. For a setup named `Setup1` and an estimated 6 GiB peak, use `{"setup_name":"Setup1","estimated_memory_gb":6}` in `solve.json`. Omit `num_cores` and `num_tasks` for automatic CPU allocation. **If the Builder already solves and exports measurements**, omit `--solve-config solve.json` to avoid solving twice.
+
+Replace `101 202` with the actual PIDs. This command starts live work.
+
+```powershell
+& $python -m aster search screen --plan plan.json --config builder.json --parallel-pids 101 202 --solve-config solve.json --resource-wait-s 300
+```
+
+Two PIDs allow **up to two** concurrent jobs. MCP checks CPU and memory before each start. The 300-second default limits idle waiting for capacity. Submitted jobs have separate deadlines.
+
+### Resume a paused queue
+
+| What you see | What to do |
+|---|---|
+| A resource wait expires, or `RESOURCE_BUSY` with `executed=false` | Press Ctrl+4 in AEDT Builder Approver to check the queue. Aster keeps completed results and pending candidates. Wait for capacity and let submitted jobs finish. |
+| `RECOVERY_REQUIRED`, a lost connection or an uncertain timeout | Check the reported `run_id` in the MCP run history, the AEDT process, the project and the solver log. A worker may still be running. Reconcile its result before resubmitting. Only confirmed non-execution frees the reserved attempt. |
+
+Once resolved, repeat the screening command with the same plan, campaign and solver configuration. Omit `--candidates` and `--seeds` so Aster uses the saved queue. If a session must be replaced, select another empty MCP-launched session and update the PID list and the first `pid` in `builder.json`.
 
 ## 3. Revisit a decision without losing the original
 
@@ -52,7 +79,7 @@ Keep the run ID, parameters, solver versions, setup and sweep with each export. 
 
 <a id="adaptive"></a>
 
-## Adaptive search and verification in 2.1.0
+## Adaptive search and verification introduced in 2.1.0
 
 Use fresh filenames. The first two commands preview the design space. The last two compare NSGA-II and adaptive search on a separate analytic example with six modelled time units for three verification attempts per arm. These commands do not call AEDT.
 
