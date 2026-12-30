@@ -20,7 +20,7 @@ $preview.selected.Count
 $preview.coverage.features
 ```
 
-With the default plan in **2.1.1**, expect **0 solver calls** and **8 proposed candidates**. These are parameter sets. To see example scores on a separate synthetic problem, run `& $python -m aster dry-demo --samples 64`.
+With the default plan in **2.1.2**, expect **0 solver calls** and **8 proposed candidates**. These are parameter sets. To see example scores on a separate synthetic problem, run `& $python -m aster dry-demo --samples 64`.
 
 | What to inspect in the preview | What to do next |
 |---|---|
@@ -44,7 +44,7 @@ Run `& $python -m aster search init --help` for strategy names. For a live study
 
 <a id="parallel"></a>
 
-### Screen candidates in parallel with Aster 2.1.1
+### Screen candidates in parallel with Aster 2.1.2
 
 Screening defaults to one AEDT session. Only `search screen` supports `--parallel-pids`. Refinement stays serial. To run two candidates at once, start with a study that already has a registered baseline and an approved Builder.
 
@@ -59,6 +59,30 @@ Replace `101 202` with the actual PIDs. This command starts live work.
 ```
 
 Two PIDs allow **up to two** concurrent jobs. MCP checks CPU and memory before each start. The 300-second default limits idle waiting for capacity. Submitted jobs have separate deadlines.
+
+<a id="memory"></a>
+
+### Pause new jobs when memory runs low
+
+[Configure scheduling](install.md#scheduling) with MCP 1.8.9 and point Aster at the same state directory as the queue. This read-only check requires no connection to an AEDT window.
+
+```powershell
+& $python -m aster session resources
+```
+
+Check `memory_pressure.level`, `reason` and how fast available memory is falling (`drop_gb_s`). If available memory is falling quickly, pause new jobs. Running solves continue.
+
+```powershell
+& $python -m aster session protect --reason "Memory is falling quickly"
+```
+
+The pause lasts **120 seconds** by default. Set `--duration-s` to **30–600 seconds** to change it. Check resources again for the time left on the pause (`ai_hold.remaining_s`) and the recovery period (`stable_seconds_remaining`). Parallel screening waits while the pause is active or `memory_pressure.blocked` is true, even with free slots.
+
+**Aster never requests a stop automatically.** To request an emergency stop, first confirm that measured memory pressure has reached `critical` and that `eligible_stop.label` identifies your latest solve in a dedicated, managed session. Only then add `--stop-ticket` to the pause command with the exact current `eligible_stop.ticket`. MCP rechecks the job and ticket.
+
+If AEDT 2023 R1 cannot confirm the solve state, MCP only limits new starts. Stop requests leave manually opened windows and other users’ jobs alone.
+
+Check `intervention.status`. A result of `held` confirms a pause. For `requested`, verify the outcome in the run history. A result of `refused` or `unknown` leaves the pause in place and returns exit code 1. If a running solve ends with `MEMORY_PROTECTION_STOP`, it still counts against the budget as a failed attempt.
 
 ### Resume a paused queue
 

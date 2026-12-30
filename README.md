@@ -12,20 +12,20 @@
 
 Suppose the S11 limit changes from −10 dB to −12 dB. If your archived sweep covers the band with enough resolution, you can recheck every design without running the solver again. A new geometry or an unsampled band may need another solve.
 
-**New in 2.1.1**　[Screen candidates in parallel](guides/workflow.md#parallel) across dedicated AEDT sessions. Set CPU and memory limits for starting jobs in AEDT Builder Approver. If resources run out, resume the saved queue when capacity returns. Screening defaults to one session and refinement stays serial.
+**New in 2.1.2**　Run `aster session resources` to [check memory and the queue](guides/workflow.md#memory). If memory runs low, `aster session protect --reason "Low memory"` pauses new jobs for 120 seconds by default. Running solves continue.
 
-**Introduced in 2.1.0**　Use paired controls to check whether a design variable has the intended effect. Try adaptive search and see how much coverage changes during shortlisting and verification. Generate parameter, evaluation and scoring files in a standalone workspace. [Try the offline comparison](guides/workflow.md#adaptive)
+**Parallel screening**　[Screen candidates across dedicated AEDT sessions](guides/workflow.md#parallel) and resume the saved queue when capacity returns. Screening defaults to one session and refinement stays serial. You can also [compare adaptive search strategies offline](guides/workflow.md#adaptive).
 
 ## Get Aster
 
-**[↓ Aster 2.1.1 · Windows x64](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.1/aster-2.1.1-cp312-cp312-win_amd64.whl)**　 ·　[SHA-256](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.1/SHA256SUMS.txt)　 ·　[Release notes](https://github.com/Hawse1337/aster-releases/releases/latest)
+**[↓ Aster 2.1.2 · Windows x64](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.2/aster-2.1.2-cp312-cp312-win_amd64.whl)**　 ·　[SHA-256](https://github.com/Hawse1337/aster-releases/releases/download/v2.1.2/SHA256SUMS.txt)　 ·　[Release notes](https://github.com/Hawse1337/aster-releases/releases/tag/v2.1.2)
 
 Use **64-bit CPython 3.12**. Download the wheel and verify its checksum with the [installation guide](guides/install.md). The GitHub source archives contain public project materials. Install the **`.whl`** file. In PowerShell, from the download folder, run the following commands.
 
 ```powershell
 py -3.12 -m venv .venv
 $python = ".\.venv\Scripts\python.exe"
-& $python -m pip install ".\aster-2.1.1-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client]"
+& $python -m pip install ".\aster-2.1.2-cp312-cp312-win_amd64.whl[optimizer,surrogate,guard-client]"
 & $python -m aster dry-demo --samples 64
 ```
 
@@ -59,8 +59,8 @@ For screening, try stratified sampling or Latin hypercube sampling. For refineme
 
 - **[Python & CLI](guides/workflow.md)** · Prepare a study and preview the first eight candidates offline.
 - **[Agent skill](guides/install.md#skill)** · Install the bundled skill and ask an agent to check feature coverage and missing controls.
-- **[Existing AEDT window](guides/install.md#aedt)** · Select an idle window you own. Real solves require licensed AEDT, [ansys-aedt-mcp 1.8.8](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.8) and an approved Builder.
-- **[Download AEDT Builder Approver for Windows](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.8/AEDT.Builder.Approver.exe)** · Review requests and press Ctrl+4 to see why jobs are waiting. [Update and verify](guides/install.md#approver) · [Configure scheduling](guides/install.md#scheduling)
+- **[Existing AEDT window](guides/install.md#aedt)** · Select an idle window you own. Real solves require licensed AEDT, [ansys-aedt-mcp 1.8.9](https://github.com/Hawse1337/ansys-aedt-mcp/releases/tag/v1.8.9) and an approved Builder.
+- **[Download AEDT Builder Approver for Windows](https://github.com/Hawse1337/ansys-aedt-mcp/releases/download/v1.8.9/AEDT.Builder.Approver.exe)** · Review requests and press Ctrl+4 to see why jobs are waiting. [Update and verify](guides/install.md#approver) · [Configure scheduling](guides/install.md#scheduling)
 - **[Offline analysis](guides/analysis.md)** · Compare multi-frequency patterns, cascade S2P and S1P files or calibrate dielectric properties from coupon data.
 
 ---

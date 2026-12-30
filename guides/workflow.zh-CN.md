@@ -20,7 +20,7 @@ $preview.selected.Count
 $preview.coverage.features
 ```
 
-使用 **2.1.1** 的默认计划，前两项应显示 **0 次求解、8 个候选**。此时只有参数组合，尚无性能结论。要体验带评分的独立模拟示例，可运行 `& $python -m aster dry-demo --samples 64`。
+使用 **2.1.2** 的默认计划，前两项应显示 **0 次求解、8 个候选**。此时只有参数组合，尚无性能结论。要体验带评分的独立模拟示例，可运行 `& $python -m aster dry-demo --samples 64`。
 
 | 预览里看到的现象 | 下一步 |
 |---|---|
@@ -44,7 +44,7 @@ $preview.coverage.features
 
 <a id="parallel"></a>
 
-### 用 Aster 2.1.1 并行粗筛
+### 用 Aster 2.1.2 并行粗筛
 
 粗筛默认使用一个 AEDT 会话。仅 `search screen` 支持 `--parallel-pids`，精搜仍按串行执行。下面以同时评估两个候选为例，研究应已登记基线并取得 Builder 审批。
 
@@ -59,6 +59,30 @@ $preview.coverage.features
 ```
 
 指定两个 PID 表示**最多同时运行两项任务**。MCP 在每次启动前检查 CPU 和内存余量。默认的 300 秒用于限制空闲时等待资源的时间。已提交任务另有各自的超时设置。
+
+<a id="memory"></a>
+
+### 内存紧张时，先暂停新任务
+
+按照[调度指南](install.zh-CN.md#scheduling)配置 MCP 1.8.9，并让 Aster 与队列使用同一个状态目录。下面的命令只查看资源，无需接管 AEDT 窗口。
+
+```powershell
+& $python -m aster session resources
+```
+
+查看 `memory_pressure.level`、`reason` 和可用内存下降速度 `drop_gb_s`。如果可用内存正在快速下降，可临时暂停新任务。正在求解的任务会继续运行。
+
+```powershell
+& $python -m aster session protect --reason "可用内存快速下降"
+```
+
+默认暂停 **120 秒**，可用 `--duration-s` 指定 **30 至 600 秒**。再次查询资源，查看暂停剩余时间 `ai_hold.remaining_s` 和内存恢复后还需稳定的秒数 `stable_seconds_remaining`。暂停期间或 `memory_pressure.blocked` 为真时，即使有空位，并行粗筛也会等待。
+
+**Aster 不会自动请求停算。** 如需紧急停算，先确认实测内存压力已达到 `critical`，且 `eligible_stop.label` 对应你在专用托管会话中最近启动的求解任务。满足这两个条件后，才可在暂停命令中加上 `--stop-ticket` 并传入当前的 `eligible_stop.ticket`。MCP 会复核任务与票据。
+
+若 AEDT 2023 R1 无法确认求解状态，MCP 只限制新任务启动。手动打开的窗口和其他用户的任务不受停算请求影响。
+
+检查 `intervention.status`。`held` 表示已暂停新任务，`requested` 表示已发出停算请求，请到运行记录核实结果。`refused` 或 `unknown` 会保留暂停，命令退出码为 1。若已执行的求解以 `MEMORY_PROTECTION_STOP` 结束，本次失败仍计入预算。
 
 ### 恢复暂停的队列
 
